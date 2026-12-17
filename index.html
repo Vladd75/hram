@@ -37,21 +37,27 @@ h1 { font-size: 28px; margin: 0 0 6px; }
 .cap .yar { font-size: 15px; white-space: nowrap;  }
 .rg { position: absolute; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8), 0 0 8px rgba(0,0,0,.5); left:0;right:0;bottom:6px;text-align:center;font-size:12px; }
 .yr { position: absolute; top: 10px; left: 14px; padding: 4px 10px; color: #fff; font-size: 14px;
-  background: rgba(15, 13, 11, .68); border: 1px solid rgba(255,255,255,.4); border-radius: 12px;
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.word-heading { display: flex; align-items: end; gap: 12px; margin: 0 0 10px; }
-.word-heading h2 { margin: 0; }
-.featured { min-width: 0; max-width: 365px; margin-left: auto; padding: 0 12px;
+  background: rgba(15, 13, 11, .34); border: 1px solid rgba(255,255,255,.4); border-radius: 12px;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: 0 1px 3px #241e19; }
+.day-and-audio { display: flex; align-items: start; gap: 12px; }
+.day-and-audio + h2 { margin-top: 16px; }
+.featured { flex: 0 1 365px; min-width: 0; margin-left: auto; padding: 0 12px;
   border: 1px solid var(--line); border-radius: 12px; }
 .featured summary { min-height: 47px; padding: 10px 0; color: var(--accent); cursor: pointer; font-size: 17px; }
-.featured audio { display: block; width: 100%; height: 48px; margin: 0 0 10px; }
-.calendar-card { display: flex; align-items: start; gap: 12px 24px; flex-wrap: wrap; }
-.calendar-card > div { flex: 1 1 205px; min-width: 0; }
-.calendar-card time, .calendar-card .calendar-heading { display: block; font-size: 17px; font-weight: 600; }
-.calendar-card time:not([datetime]), .calendar-card .calendar-heading:empty, .calendar-card #calendar-saints:empty { display: none; }
+.featured audio { display: block; width: 100%; height: 48px; margin: 0 0 8px; }
+.featured-speed { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 17px; }
+.featured-speed select { min-height: 47px; font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+.calendar-today { flex: 1 1 235px; min-width: 0; max-width: 365px; padding: 4px 12px;
+  color: var(--fg); text-decoration: none; font-size: 17px; line-height: 1.35; }
+.calendar-today time, .calendar-heading { display: block; font-weight: 600; }
+.calendar-today time { color: var(--accent); }
+.calendar-today:hover time { text-decoration: underline; }
+#calendar-saints { color: var(--muted); }
+.calendar-heading:empty, #calendar-saints:empty { display: none; }
 @media (max-width: 520px) {
-  .word-heading { flex-direction: column; align-items: stretch; }
-  .featured { order: -1; max-width: none; margin-left: 0; }
+  .day-and-audio { flex-direction: column; align-items: stretch; }
+  .featured, .calendar-today { flex: auto; max-width: none; margin-left: 0; }
 }
 details.how a { color: var(--accent); }
 .note { background: #fff6dd; color: #3b2f10; border: 1px solid #e6cf8a; border-radius: 12px; padding: 14px 16px; margin: 0 0 26px; font-size: 18px; line-height: 1.4; }
@@ -83,26 +89,33 @@ details.how p { margin: 0 0 14px; font-size: 17px; }
 </div>
 <p class="note"><b>Страничка для прихожан нашего храма.</b><br><small>Она пока в разработке и будет дополняться. Все ссылки работают.</small></p>
 
-<div class="word-heading">
-<h2>Слово</h2>
+<div class="day-and-audio">
+<a class="calendar-today" id="calendar-today" href="https://azbyka.ru/days/" hidden>
+<time id="calendar-date"></time>
+<span class="calendar-heading" id="calendar-heading"></span>
+<span id="calendar-saints"></span>
+</a>
 <details class="featured" id="featured-life">
 <summary>Послушать житие великомученицы Варвары и мученицы Иулиании · 40 мин</summary>
-<audio controls preload="none" src="audio/varvara-i-iulianiya.mp3" aria-label="Житие великомученицы Варвары и мученицы Иулиании"><a href="audio/varvara-i-iulianiya.mp3">Открыть аудиозапись</a></audio>
+<audio controls controlslist="noplaybackrate" preload="none" src="audio/varvara-i-iulianiya.mp3" aria-label="Житие великомученицы Варвары и мученицы Иулиании"><a href="audio/varvara-i-iulianiya.mp3">Открыть аудиозапись</a></audio>
+<label class="featured-speed">Скорость
+<select id="featured-speed">
+<option value="1">Обычная</option>
+<option value="1.10">1,10×</option>
+<option value="1.20">1,20×</option>
+<option value="1.30">1,30×</option>
+<option value="1.50">1,50×</option>
+</select>
+</label>
 </details>
 </div>
+<h2>Слово</h2>
 <a class="card" href="https://vladd75.github.io/propovedi/"><b>🎙 Проповеди</b><span>Нагорная проповедь. Беседы протоиерея Олега Стеняева в аудио и тексте.</span></a>
 <a class="card" href="https://vladd75.github.io/propovedi/bibliya.html"><b>📖 Библия</b><span>Синодальный перевод</span><span>Закладки, поиск по словам, автоматическое сохранение места чтения.</span></a>
 <a class="card" href="tolkovanie.html"><b>📜 Толкование Библии</b><span>Выбор книги · толкования святых отцов с сайта Оптиной пустыни</span></a>
 
 <h2>Каждый день</h2>
-<a class="card calendar-card" id="calendar-card" href="https://azbyka.ru/days/">
-<div><b>🗓 Календарь дня</b><span>Праздники, святые, посты · Азбука веры</span></div>
-<div id="calendar-today" hidden>
-<time id="calendar-date"></time>
-<span class="calendar-heading" id="calendar-heading"></span>
-<span id="calendar-saints"></span>
-</div>
-</a>
+<a class="card" id="calendar-card" href="https://azbyka.ru/days/"><b>🗓 Календарь дня</b><span>Праздники, святые, посты · Азбука веры</span></a>
 <a class="card" href="https://azbyka.ru/molitvoslov/"><b>🙏 Молитвы</b><span>Молитвослов · Азбука веры</span></a>
 
 <h2>Детям</h2>
@@ -135,21 +148,29 @@ details.how p { margin: 0 0 14px; font-size: 17px; }
   const date = new Intl.DateTimeFormat('sv-SE', {
     timeZone, year: 'numeric', month: '2-digit', day: '2-digit'
   }).format(now);
+  const featured = document.getElementById('featured-life');
   if (date >= '2027-01-17') {
-    document.getElementById('featured-life').hidden = true;
+    featured.hidden = true;
   }
+  const audio = featured.querySelector('audio');
+  document.getElementById('featured-speed').addEventListener('change', event => {
+    const rate = Number(event.target.value);
+    audio.defaultPlaybackRate = rate;
+    audio.playbackRate = rate;
+  });
 
-  const calendar = document.getElementById('calendar-card');
+  const calendar = document.getElementById('calendar-today');
   const label = document.getElementById('calendar-date');
   const heading = document.getElementById('calendar-heading');
   const saints = document.getElementById('calendar-saints');
   const calendarBase = 'https://azbyka.ru/days/';
   calendar.href = calendarBase + date;
+  document.getElementById('calendar-card').href = calendar.href;
   label.dateTime = date;
   label.textContent = 'Сегодня, ' + new Intl.DateTimeFormat('ru-RU', {
     timeZone, day: 'numeric', month: 'long'
   }).format(now);
-  document.getElementById('calendar-today').hidden = false;
+  calendar.hidden = false;
 
   if (date === '2026-12-17') {
     heading.textContent = 'Седмица 29-я по Пятидесятнице';
